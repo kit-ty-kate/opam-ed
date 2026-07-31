@@ -443,7 +443,7 @@ let run files inplace normalise commands =
   if not ok then exit 10
 
 let cmd =
-  Term.(pure run $ arg_files $ arg_inplace $ arg_normalise $ arg_commands)
+  Term.(const run $ arg_files $ arg_inplace $ arg_normalise $ arg_commands)
 
 let man = [
   `S "ARGUMENTS";
@@ -505,15 +505,15 @@ let man = [
 ]
 
 let main_cmd_info =
-  Term.info "opam-ed" ~version:"0.4"
+  Cmd.info "opam-ed" ~version:"0.4"
     ~doc:"A command-line editor for the opam file format"
     ~man
 
 let () =
   Sys.catch_break true;
   try
-    let r = Term.eval (cmd, main_cmd_info) in
-    Term.exit r
+    let r = Cmd.eval (Cmd.v main_cmd_info cmd) in
+    exit r
   with Sys.Break ->
     prerr_endline "Interrupted";
     exit 130
