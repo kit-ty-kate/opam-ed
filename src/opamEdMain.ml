@@ -505,7 +505,7 @@ let man = [
 ]
 
 let main_cmd_info =
-  Cmd.info "opam-ed" ~version:"0.4"
+  Cmd.info "opam-ed" ~version:"0.5"
     ~doc:"A command-line editor for the opam file format"
     ~man
 
