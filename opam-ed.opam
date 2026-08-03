@@ -1,10 +1,10 @@
 opam-version: "2.0"
 version: "0.5"
-maintainer: "Louis Gesbert <louis.gesbert@ocamlpro.com>"
+maintainer: "Kate <kit-ty-kate@exn.st>"
 authors: "Louis Gesbert <louis.gesbert@ocamlpro.com>"
 license: "LGPL-2.1-only WITH OCaml-LGPL-linking-exception"
-homepage: "https://github.com/AltGr/opam-ed"
-bug-reports: "https://github.com/AltGr/opam-ed/issues"
+homepage: "https://github.com/ocaml-opam/opam-ed"
+bug-reports: "https://github.com/ocaml-opam/opam-ed/issues"
 depends: [
   "ocaml" {>= "4.08.0"}
   "dune" {>= "2.0"}
@@ -13,7 +13,7 @@ depends: [
 ]
 build: ["dune" "build" "-p" name "-j" jobs]
 run-test: ["dune" "runtest" "-p" name "-j" jobs]
-dev-repo: "git+https://github.com/AltGr/opam-ed.git"
+dev-repo: "git+https://github.com/ocaml-opam/opam-ed.git"
 synopsis: "Command-line edition tool for handling the opam file syntax"
 description: """
 opam-ed can read and write files in the general opam syntax. It provides a small CLI with some useful commands for mechanically extracting or modifying the file contents.
