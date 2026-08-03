@@ -73,7 +73,7 @@ let command_of_string s =
   in
   let check_empty r =
     if r <> [] then
-      Printf.kprintf failwith "Invalid extra argument %S"
+      Printf.ksprintf failwith "Invalid extra argument %S"
         (String.concat " " r)
   in
   match string_split ' ' s with
@@ -220,7 +220,7 @@ let rec get_field fld = function
 
 let rec get_section sec = function
   | [] -> raise Not_found
-  | {pelem = Section ({section_kind; section_items}); _} :: _
+  | {pelem = Section ({section_kind; section_items; _}); _} :: _
     when section_kind.pelem = sec ->
     section_items.pelem
   | _ :: r -> get_section sec r
@@ -242,7 +242,7 @@ let rec map_field ?absent f fld = function
     | Some v -> [nullify_pos @@ Variable (nullify_pos fld, nullify_pos @@ v ())]
 
 let rec map_section ?absent f sec = function
-  | { pos; pelem = Section ({section_kind; section_items} as s)} :: r
+  | { pos; pelem = Section ({section_kind; section_items; _} as s)} :: r
     when section_kind.pelem = sec ->
     (match f section_items.pelem with
      | None -> r
@@ -281,7 +281,7 @@ let list = function
   | [] -> None
   | its -> Some (List (nullify_pos its))
 
-let rec map_list f = function
+let map_list f = function
   | List l -> list (f l.pelem)
   | elt ->
     match f [nullify_pos elt] with
@@ -443,7 +443,7 @@ let run files inplace normalise commands =
   if not ok then exit 10
 
 let cmd =
-  Term.(pure run $ arg_files $ arg_inplace $ arg_normalise $ arg_commands)
+  Term.(const run $ arg_files $ arg_inplace $ arg_normalise $ arg_commands)
 
 let man = [
   `S "ARGUMENTS";
@@ -505,15 +505,15 @@ let man = [
 ]
 
 let main_cmd_info =
-  Term.info "opam-ed" ~version:"0.4"
+  Cmd.info "opam-ed" ~version:"0.4"
     ~doc:"A command-line editor for the opam file format"
     ~man
 
 let () =
   Sys.catch_break true;
   try
-    let r = Term.eval (cmd, main_cmd_info) in
-    Term.exit r
+    let r = Cmd.eval (Cmd.v main_cmd_info cmd) in
+    exit r
   with Sys.Break ->
     prerr_endline "Interrupted";
     exit 130
